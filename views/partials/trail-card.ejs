@@ -1,0 +1,24 @@
+<div class="col-sm-6 col-lg-4">
+  <div class="card h-100 shadow-sm trail-card">
+    <% if (trail.image) { %>
+      <img src="<%= photoUrl(trail.image, 960) %>" loading="lazy" class="card-img-top trail-img" alt="<%= trail.name %>">
+    <% } else { %>
+      <div class="trail-img placeholder-img d-flex align-items-center justify-content-center">&#9968;</div>
+    <% } %>
+    <div class="card-body d-flex flex-column">
+      <div class="d-flex justify-content-between align-items-start mb-1">
+        <h2 class="h5 card-title mb-0"><a href="/trails/<%= trail._id %>" class="stretched-link text-decoration-none text-dark"><%= trail.name %></a></h2>
+        <span class="badge badge-<%= trail.difficulty %> ms-2"><%= trail.difficulty %></span>
+      </div>
+      <p class="text-muted small mb-2"><%= trail.region %></p>
+      <p class="small mb-2"><%= trail.lengthKm %> km &middot; +<%= trail.elevationGainM %> m &middot; <%= trail.durationHours %> h</p>
+      <div class="mt-auto">
+        <% if (trail.reviewCount > 0) { %>
+          <%- include('stars', { value: trail.avgRating }) %> <span class="small"><%= trail.avgRating.toFixed(1) %> (<%= trail.reviewCount %>)</span>
+        <% } else { %>
+          <span class="small text-muted">No reviews yet</span>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>

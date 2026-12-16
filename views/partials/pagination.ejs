@@ -1,0 +1,21 @@
+<%# usage: include('../partials/pagination', { pagination, basePath, params }) -- params = current query without page %>
+<% if (pagination.totalPages > 1) {
+  const qs = new URLSearchParams();
+  Object.keys(params).forEach(function (k) { if (params[k]) qs.set(k, params[k]); });
+  const link = function (p) { const q = new URLSearchParams(qs); q.set('page', p); return basePath + '?' + q.toString(); };
+%>
+  <nav aria-label="Pagination" class="mt-4">
+    <ul class="pagination justify-content-center flex-wrap">
+      <li class="page-item <%= pagination.page === 1 ? 'disabled' : '' %>">
+        <a class="page-link" href="<%= link(pagination.page - 1) %>">Previous</a>
+      </li>
+      <% for (let p = 1; p <= pagination.totalPages; p++) { %>
+        <li class="page-item <%= p === pagination.page ? 'active' : '' %>"><a class="page-link" href="<%= link(p) %>"><%= p %></a></li>
+      <% } %>
+      <li class="page-item <%= pagination.page === pagination.totalPages ? 'disabled' : '' %>">
+        <a class="page-link" href="<%= link(pagination.page + 1) %>">Next</a>
+      </li>
+    </ul>
+    <p class="text-center text-muted small mb-0">Page <%= pagination.page %> of <%= pagination.totalPages %> &middot; <%= pagination.total %> results</p>
+  </nav>
+<% } %>

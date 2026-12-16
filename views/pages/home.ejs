@@ -1,0 +1,33 @@
+<% const cover = photoCredits[0]; %>
+<section class="hero mb-5">
+  <img src="<%= photoUrl(cover.url, 1920) %>" alt="Big Almaty Lake below snowy peaks">
+  <div class="hero-body">
+    <p class="eyebrow">Hiking guide to Kazakhstan</p>
+    <h1>Discover the trails of Kazakhstan</h1>
+    <p class="lead mb-4">Real routes from the Tian Shan to Mangystau, with honest reviews from fellow hikers.</p>
+    <form action="/trails" method="GET" class="hero-search">
+      <label for="home-q" class="visually-hidden">Search trails</label>
+      <input id="home-q" type="search" name="q" class="form-control" placeholder="Search by name, region or keyword">
+      <button class="btn btn-warning" type="submit">Find a trail</button>
+    </form>
+  </div>
+  <a class="hero-credit" href="<%= cover.source %>" target="_blank" rel="noopener">Photo: <%= cover.author %>, <%= cover.license %></a>
+</section>
+
+<div class="row text-center mb-5 g-3">
+  <div class="col-6 col-md-4"><div class="card card-body"><div class="stat"><%= trailCount %></div>trails</div></div>
+  <div class="col-6 col-md-4"><div class="card card-body"><div class="stat"><%= reviewCount %></div>reviews</div></div>
+  <div class="col-12 col-md-4 d-grid"><a class="card card-body level-links text-decoration-none" href="/trails?difficulty=easy&sort=rating"><strong>New to hiking?</strong><span>Start with the easy trails &rarr;</span></a></div>
+</div>
+
+<div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+  <h2 class="mb-0">Top rated trails</h2>
+  <a href="/trails?sort=rating" class="btn btn-outline-success">See all trails</a>
+</div>
+<% if (topTrails.length) { %>
+  <div class="row g-4">
+    <% topTrails.forEach(function (trail) { %><%- include('../partials/trail-card', { trail: trail }) %><% }) %>
+  </div>
+<% } else { %>
+  <p class="text-muted">No rated trails yet. Run <code>node seed.js</code> or add the first trail.</p>
+<% } %>
