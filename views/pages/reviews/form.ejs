@@ -1,0 +1,34 @@
+<h1 class="mb-1"><%= isEdit ? 'Edit your review' : 'Write a review' %></h1>
+<p class="text-muted">for <a href="/trails/<%= trail._id %>"><%= trail.name %></a></p>
+<%- include('../../partials/errors', { errors: errors }) %>
+
+<form action="<%= action %>" method="POST" novalidate class="card card-body shadow-sm">
+  <div class="row g-3">
+    <div class="col-md-4">
+      <label for="rating" class="form-label">Rating *</label>
+      <select id="rating" name="rating" class="form-select" required>
+        <option value="">Choose...</option>
+        <% [5,4,3,2,1].forEach(function (n) { %>
+          <option value="<%= n %>" <%= String(review.rating) === String(n) ? 'selected' : '' %>><%= n %> - <%= ['','Poor','Fair','Good','Very good','Excellent'][n] %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label for="visitDate" class="form-label">Date of the hike *</label>
+      <input type="date" id="visitDate" name="visitDate" class="form-control"
+        value="<%= review.visitDate ? new Date(review.visitDate).toISOString().slice(0, 10) : '' %>" required>
+    </div>
+    <div class="col-12">
+      <label for="title" class="form-label">Title *</label>
+      <input type="text" id="title" name="title" class="form-control" value="<%= review.title || '' %>" maxlength="100" required>
+    </div>
+    <div class="col-12">
+      <label for="text" class="form-label">Your review * <small class="text-muted">(10-800 characters)</small></label>
+      <textarea id="text" name="text" rows="5" class="form-control" maxlength="800" required><%= review.text || '' %></textarea>
+    </div>
+  </div>
+  <div class="mt-4 d-flex gap-2">
+    <button type="submit" class="btn btn-success"><%= isEdit ? 'Save changes' : 'Publish review' %></button>
+    <a href="/trails/<%= trail._id %>" class="btn btn-outline-secondary">Cancel</a>
+  </div>
+</form>

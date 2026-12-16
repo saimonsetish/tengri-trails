@@ -1,0 +1,48 @@
+<h1 class="mb-3">All reviews</h1>
+<form action="/reviews" method="GET" class="card card-body shadow-sm mb-4">
+  <div class="row g-2 align-items-end">
+    <div class="col-12 col-md-4">
+      <label for="q" class="form-label small mb-1">Search in title or text</label>
+      <input type="search" id="q" name="q" value="<%= filters.q %>" class="form-control">
+    </div>
+    <div class="col-6 col-md-3">
+      <label for="minRating" class="form-label small mb-1">Minimum rating</label>
+      <select id="minRating" name="minRating" class="form-select">
+        <option value="">Any</option>
+        <% [5,4,3,2].forEach(function (n) { %><option value="<%= n %>" <%= String(filters.minRating) === String(n) ? 'selected' : '' %>><%= n %>+ stars</option><% }) %>
+      </select>
+    </div>
+    <div class="col-6 col-md-3">
+      <label for="sort" class="form-label small mb-1">Sort by</label>
+      <select id="sort" name="sort" class="form-select">
+        <option value="newest" <%= sortKey === 'newest' ? 'selected' : '' %>>Newest</option>
+        <option value="oldest" <%= sortKey === 'oldest' ? 'selected' : '' %>>Oldest</option>
+        <option value="rating_desc" <%= sortKey === 'rating_desc' ? 'selected' : '' %>>Highest rating</option>
+        <option value="rating_asc" <%= sortKey === 'rating_asc' ? 'selected' : '' %>>Lowest rating</option>
+        <option value="visit" <%= sortKey === 'visit' ? 'selected' : '' %>>Hike date</option>
+      </select>
+    </div>
+    <div class="col-12 col-md-2 d-grid"><button class="btn btn-success" type="submit">Apply</button></div>
+  </div>
+</form>
+
+<% if (reviews.length) { %>
+  <% reviews.forEach(function (review) { %>
+    <div class="card mb-3 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between flex-wrap">
+          <h2 class="h5 mb-1"><a href="/reviews/<%= review._id %>"><%= review.title %></a></h2>
+          <%- include('../../partials/stars', { value: review.rating }) %>
+        </div>
+        <p class="small text-muted mb-2">
+          on <% if (review.trail) { %><a href="/trails/<%= review.trail._id %>"><%= review.trail.name %></a><% } else { %>a removed trail<% } %>
+          &middot; <%= review.user ? review.user.name : 'Former user' %> &middot; hiked on <%= review.visitDate.toLocaleDateString('en-GB') %>
+        </p>
+        <p class="review-text mb-0"><%= review.text %></p>
+      </div>
+    </div>
+  <% }) %>
+  <%- include('../../partials/pagination', { pagination: pagination, basePath: '/reviews', params: { q: filters.q, minRating: filters.minRating, sort: sortKey } }) %>
+<% } else { %>
+  <div class="alert alert-info">No reviews match your search.</div>
+<% } %>

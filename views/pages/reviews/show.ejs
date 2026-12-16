@@ -1,0 +1,24 @@
+<nav class="mb-3"><a href="/reviews">&larr; All reviews</a></nav>
+<article class="card shadow-sm review-detail">
+  <div class="card-body">
+    <%- include('../../partials/stars', { value: review.rating }) %> <span class="small text-muted"><%= review.rating %> of 5</span>
+    <h1 class="mt-2"><%= review.title %></h1>
+    <p class="text-muted">
+      on <% if (review.trail) { %><a href="/trails/<%= review.trail._id %>"><%= review.trail.name %></a> (<%= review.trail.region %>)<% } else { %>a removed trail<% } %>
+    </p>
+    <p class="review-text lead"><%= review.text %></p>
+    <dl class="row small text-muted mb-0">
+      <dt class="col-sm-3">Written by</dt><dd class="col-sm-9"><%= review.user ? review.user.name : 'Former user' %></dd>
+      <dt class="col-sm-3">Date of the hike</dt><dd class="col-sm-9"><%= review.visitDate.toLocaleDateString('en-GB') %></dd>
+      <dt class="col-sm-3">Published</dt><dd class="col-sm-9"><%= review.createdAt.toLocaleDateString('en-GB') %></dd>
+    </dl>
+    <% if (canEdit) { %>
+      <div class="d-flex gap-2 mt-4">
+        <a href="/reviews/<%= review._id %>/edit" class="btn btn-outline-primary btn-sm">Edit</a>
+        <form action="/reviews/<%= review._id %>?_method=DELETE" method="POST" data-confirm="Delete this review?">
+          <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+        </form>
+      </div>
+    <% } %>
+  </div>
+</article>
