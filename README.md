@@ -1,6 +1,6 @@
 # TengriTrails
 
-**Team:** Team __ (fill in the number from the registration sheet)
+**Team:** Team 1
 **Members:** Adil Zharas · Almat Bilyalov
 **Course:** VR 113153 Web Development II · Instructor: Botagoz Absattar · Defense: 17 December 2026, 10:00
 
@@ -146,9 +146,8 @@ Authentication with roles (+2) · public API through Axios (+1) · REST API (+1)
 
 ## AI declaration
 
-*To be completed and signed by both members before submission. Only sign what is true.*
 
-- **Tools used:** Claude (Anthropic) - _add any other tool you really used_
+- **Tools used:** Claude (Anthropic) - 
 - **Share of the code that started as AI output:** roughly 70%
 - **Parts written or changed mainly by hand:** config and data, manually configured the MongoDB
 - **Our review and testing:** Adil Zharas gave Claude the course requirements, asked for the fixes, the new design and the real photos, ran the app and confirmed that the pages open. The automated tests, screenshots and code checks were run by Claude. Almat Bilyalov: done the  model, review CRUD including the details page (controller, routes, views)
