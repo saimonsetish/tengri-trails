@@ -1,0 +1,68 @@
+<h1 class="mb-3"><%= isEdit ? 'Edit trail' : 'Add a trail' %></h1>
+<%- include('../../partials/errors', { errors: errors }) %>
+
+<form action="<%= action %>" method="POST" enctype="multipart/form-data" novalidate class="card card-body shadow-sm">
+  <div class="row g-3">
+    <div class="col-md-8">
+      <label for="name" class="form-label">Trail name *</label>
+      <input type="text" id="name" name="name" class="form-control" value="<%= trail.name || '' %>" maxlength="80" required>
+    </div>
+    <div class="col-md-4">
+      <label for="region" class="form-label">Region *</label>
+      <select id="region" name="region" class="form-select" required>
+        <option value="">Choose...</option>
+        <% regions.forEach(function (r) { %><option value="<%= r %>" <%= trail.region === r ? 'selected' : '' %>><%= r %></option><% }) %>
+      </select>
+    </div>
+    <div class="col-6 col-md-3">
+      <label for="difficulty" class="form-label">Difficulty *</label>
+      <select id="difficulty" name="difficulty" class="form-select" required>
+        <option value="">Choose...</option>
+        <% difficulties.forEach(function (d) { %><option value="<%= d %>" <%= trail.difficulty === d ? 'selected' : '' %>><%= d %></option><% }) %>
+      </select>
+    </div>
+    <div class="col-6 col-md-3">
+      <label for="bestSeason" class="form-label">Best season</label>
+      <select id="bestSeason" name="bestSeason" class="form-select">
+        <% seasons.forEach(function (s) { %><option value="<%= s %>" <%= (trail.bestSeason || 'all year') === s ? 'selected' : '' %>><%= s %></option><% }) %>
+      </select>
+    </div>
+    <div class="col-4 col-md-2">
+      <label for="lengthKm" class="form-label">Length (km) *</label>
+      <input type="number" step="0.1" id="lengthKm" name="lengthKm" class="form-control" value="<%= trail.lengthKm ?? '' %>" required>
+    </div>
+    <div class="col-4 col-md-2">
+      <label for="elevationGainM" class="form-label">Gain (m) *</label>
+      <input type="number" step="1" id="elevationGainM" name="elevationGainM" class="form-control" value="<%= trail.elevationGainM ?? '' %>" required>
+    </div>
+    <div class="col-4 col-md-2">
+      <label for="durationHours" class="form-label">Hours *</label>
+      <input type="number" step="0.5" id="durationHours" name="durationHours" class="form-control" value="<%= trail.durationHours ?? '' %>" required>
+    </div>
+    <div class="col-6">
+      <label for="latitude" class="form-label">Latitude *</label>
+      <input type="number" step="any" id="latitude" name="latitude" class="form-control" value="<%= trail.latitude ?? '' %>" placeholder="43.05" required>
+    </div>
+    <div class="col-6">
+      <label for="longitude" class="form-label">Longitude *</label>
+      <input type="number" step="any" id="longitude" name="longitude" class="form-control" value="<%= trail.longitude ?? '' %>" placeholder="76.99" required>
+    </div>
+    <div class="col-12">
+      <label for="description" class="form-label">Description * <small class="text-muted">(20-1500 characters)</small></label>
+      <textarea id="description" name="description" rows="5" class="form-control" maxlength="1500" required><%= trail.description || '' %></textarea>
+    </div>
+    <div class="col-12">
+      <label for="image" class="form-label">Photo <small class="text-muted">(jpg, png or webp, max 2 MB)</small></label>
+      <input type="file" id="image" name="image" accept="image/png,image/jpeg,image/webp" class="form-control">
+      <% if (isEdit && trail.image) { %>
+        <p class="small text-muted mt-2 mb-1">Current photo (upload a new file to replace it):</p>
+        <img src="<%= photoUrl(trail.image, 500) %>" alt="Current photo" class="img-thumbnail" style="max-height:120px">
+      <% } %>
+      <img id="image-preview" class="img-thumbnail mt-2 d-none" style="max-height:120px" alt="Preview of the selected photo">
+    </div>
+  </div>
+  <div class="mt-4 d-flex gap-2">
+    <button type="submit" class="btn btn-success"><%= isEdit ? 'Save changes' : 'Add trail' %></button>
+    <a href="<%= isEdit ? '/trails/' + trail._id : '/trails' %>" class="btn btn-outline-secondary">Cancel</a>
+  </div>
+</form>

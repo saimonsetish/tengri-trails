@@ -1,0 +1,50 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h1 class="mb-0">Trails</h1>
+  <% if (currentUser) { %><a href="/trails/new" class="btn btn-success">+ Add trail</a><% } %>
+</div>
+
+<form action="/trails" method="GET" class="card card-body shadow-sm mb-4">
+  <div class="row g-2 align-items-end">
+    <div class="col-12 col-lg-4">
+      <label for="q" class="form-label small mb-1">Search</label>
+      <input type="search" id="q" name="q" value="<%= filters.q %>" class="form-control" placeholder="Name, region or keyword">
+    </div>
+    <div class="col-6 col-lg-2">
+      <label for="region" class="form-label small mb-1">Region</label>
+      <select id="region" name="region" class="form-select">
+        <option value="">All</option>
+        <% regions.forEach(function (r) { %><option value="<%= r %>" <%= filters.region === r ? 'selected' : '' %>><%= r %></option><% }) %>
+      </select>
+    </div>
+    <div class="col-6 col-lg-2">
+      <label for="difficulty" class="form-label small mb-1">Difficulty</label>
+      <select id="difficulty" name="difficulty" class="form-select">
+        <option value="">All</option>
+        <% difficulties.forEach(function (d) { %><option value="<%= d %>" <%= filters.difficulty === d ? 'selected' : '' %>><%= d %></option><% }) %>
+      </select>
+    </div>
+    <div class="col-8 col-lg-2">
+      <label for="sort" class="form-label small mb-1">Sort by</label>
+      <select id="sort" name="sort" class="form-select">
+        <option value="rating" <%= sortKey === 'rating' ? 'selected' : '' %>>Top rated</option>
+        <option value="popular" <%= sortKey === 'popular' ? 'selected' : '' %>>Most reviewed</option>
+        <option value="newest" <%= sortKey === 'newest' ? 'selected' : '' %>>Newest</option>
+        <option value="length_asc" <%= sortKey === 'length_asc' ? 'selected' : '' %>>Shortest first</option>
+        <option value="length_desc" <%= sortKey === 'length_desc' ? 'selected' : '' %>>Longest first</option>
+        <option value="name" <%= sortKey === 'name' ? 'selected' : '' %>>Name A-Z</option>
+      </select>
+    </div>
+    <div class="col-4 col-lg-2 d-grid">
+      <button class="btn btn-success" type="submit">Apply</button>
+    </div>
+  </div>
+</form>
+
+<% if (trails.length) { %>
+  <div class="row g-4">
+    <% trails.forEach(function (trail) { %><%- include('../../partials/trail-card', { trail: trail }) %><% }) %>
+  </div>
+  <%- include('../../partials/pagination', { pagination: pagination, basePath: '/trails', params: { q: filters.q, region: filters.region, difficulty: filters.difficulty, sort: sortKey } }) %>
+<% } else { %>
+  <div class="alert alert-info">No trails match your search. <a href="/trails">Clear filters</a></div>
+<% } %>
