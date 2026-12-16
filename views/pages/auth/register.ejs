@@ -1,0 +1,26 @@
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <h1 class="mb-3">Create an account</h1>
+    <%- include('../../partials/errors', { errors: errors }) %>
+    <form action="/register" method="POST" novalidate class="card card-body shadow-sm">
+      <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" id="name" name="name" class="form-control" value="<%= values.name || '' %>" required autofocus>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" id="email" name="email" class="form-control" value="<%= values.email || '' %>" required>
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Password <small class="text-muted">(min. 6 characters)</small></label>
+        <input type="password" id="password" name="password" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label for="confirmPassword" class="form-label">Repeat password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" required>
+      </div>
+      <button type="submit" class="btn btn-success">Register</button>
+      <p class="small text-muted mt-3 mb-0">Already registered? <a href="/login">Log in</a></p>
+    </form>
+  </div>
+</div>

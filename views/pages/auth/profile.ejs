@@ -1,0 +1,29 @@
+<h1 class="mb-4">My profile</h1>
+<div class="row g-4">
+  <div class="col-lg-6">
+    <h2 class="h5">My trails (<%= trails.length %>)</h2>
+    <% if (trails.length) { %>
+      <ul class="list-group shadow-sm">
+        <% trails.forEach(function (t) { %>
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <a href="/trails/<%= t._id %>"><%= t.name %></a>
+            <a href="/trails/<%= t._id %>/edit" class="btn btn-outline-primary btn-sm">Edit</a>
+          </li>
+        <% }) %>
+      </ul>
+    <% } else { %><p class="text-muted">You have not added any trails yet. <a href="/trails/new">Add one</a>.</p><% } %>
+  </div>
+  <div class="col-lg-6">
+    <h2 class="h5">My reviews (<%= reviews.length %>)</h2>
+    <% if (reviews.length) { %>
+      <ul class="list-group shadow-sm">
+        <% reviews.forEach(function (r) { %>
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span><%- include('../../partials/stars', { value: r.rating }) %> <a href="/reviews/<%= r._id %>"><%= r.title %></a> <span class="text-muted small">on <%= r.trail ? r.trail.name : 'removed trail' %></span></span>
+            <a href="/reviews/<%= r._id %>/edit" class="btn btn-outline-primary btn-sm">Edit</a>
+          </li>
+        <% }) %>
+      </ul>
+    <% } else { %><p class="text-muted">You have not written any reviews yet.</p><% } %>
+  </div>
+</div>
